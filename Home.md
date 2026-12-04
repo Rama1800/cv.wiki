@@ -520,6 +520,12 @@ WHY NOT ALWAYS: it loses spatial detail, which is bad for segmentation, hence th
 U-Net skip connections. The "All Convolutional Net" replaces pooling with
 stride-2 convs.
 
+Pooling | Suitable application
+-- | --
+MaxPooling | Image classification where strongest features should be retained
+AveragePooling | Smoother feature aggregation
+GlobalAveragePooling | CNN classification heads, reducing parameters compared with Flatten + Dense
+
 ################################################################################
 ANSWER 10 [MEDIUM]  CNN vs ANN (MLP) - WHY CNN FOR IMAGES
 ################################################################################
@@ -2004,6 +2010,7 @@ BEST_WEIGHTS = "best_tl_head.weights.h5"
 
 # 1. Load the given pre-trained convolutional base (already frozen)
 cust_model = tf.keras.models.load_model("base_model.keras")   # CHANGE path if needed
+cust_model = tf.keras.models.load_model("base_model") # if a folder containing the model architecture and weights
 print("Input :", cust_model.input_shape)      # (None, 224, 224, 3)
 print("Output:", cust_model.output_shape)     # (None, 7, 7, 1280)  (MobileNetV2 conv base)
 print("Trainable weights in base:", len(cust_model.trainable_weights))   # 0 -> frozen
